@@ -1,0 +1,38 @@
+<section class="container">
+  <h1 class="title">PokeDex</h1>
+
+  <!-- Buscador -->
+  <form (ngSubmit)="search()" class="search" autocomplete="off">
+    <input
+      type="text"
+      placeholder="Busca por nombre o ID (ej: pikachu o 25)"
+      [(ngModel)]="query"
+      name="q"
+    />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <!-- Estado -->
+  <div *ngIf="loading" class="hint">Cargando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Lista -->
+  <div class="grid" *ngIf="!loading && !error">
+    <a
+      class="card"
+      *ngFor="let p of data"
+      [routerLink]="['/pokemon', p.name]"      
+      title="Ver detalle de {{ p.name | titlecase }}"
+    >
+      <img [src]="spriteFromUrl(p.url)" [alt]="p.name" />
+      <h3>{{ p.name | titlecase }}</h3>
+    </a>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pager" *ngIf="!loading">
+    <button (click)="prevPage()" [disabled]="page===0">← Anterior</button>
+    <span>Página {{ page + 1 }}</span>
+    <button (click)="nextPage()">Siguiente →</button>
+  </div>
+</section>

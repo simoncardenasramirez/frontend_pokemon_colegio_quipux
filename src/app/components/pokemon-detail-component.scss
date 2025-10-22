@@ -1,0 +1,38 @@
+.container { max-width: 960px; margin: 24px auto; padding: 0 12px; }
+.back { margin-bottom: 12px; }
+.header { margin-bottom: 12px; }
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.card img {
+  width: 256px;
+  height: 256px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.noimg {
+  width: 256px;
+  height: 256px;
+  display: grid;
+  place-items: center;
+  background: #f3f4f6;
+  border-radius: 8px;
+  margin: 0 auto;
+}
+
+.cols {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.hint { color: #6b7280; }
+.error { color: #b91c1c; }

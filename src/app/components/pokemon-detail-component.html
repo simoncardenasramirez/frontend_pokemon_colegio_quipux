@@ -1,0 +1,45 @@
+<section class="container" *ngIf="!loading; else loadingTpl">
+  <button class="back" (click)="goBack()">← Volver</button>
+
+  <ng-container *ngIf="pokemon as p; else notFoundTpl">
+    <header class="header">
+      <h1>#{{ p.id }} — {{ p.name | titlecase }}</h1>
+    </header>
+
+    <div class="card">
+      <img *ngIf="imageUrl; else noImg" [src]="imageUrl!" [alt]="p.name" />
+      <ng-template #noImg>
+        <div class="noimg">Sin imagen</div>
+      </ng-template>
+
+      <div class="cols">
+        <div>
+          <h3>Datos</h3>
+          <ul>
+            <li><strong>Altura:</strong> {{ meters(p.height) }} m</li>
+            <li><strong>Peso:</strong> {{ kg(p.weight) }} kg</li>
+            <li><strong>Tipos:</strong> {{ typesStr }}</li>
+            <li><strong>Habilidades:</strong> {{ abilitiesStr }}</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Stats base</h3>
+          <ul>
+            <li *ngFor="let s of p.stats">
+              <strong>{{ s.stat.name }}:</strong> {{ s.base_stat }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>
+
+<ng-template #loadingTpl>
+  <div class="container"><p class="hint">Cargando...</p></div>
+</ng-template>
+
+<ng-template #notFoundTpl>
+  <div class="container"><p class="error">No se encontró el Pokémon.</p></div>
+</ng-template>
